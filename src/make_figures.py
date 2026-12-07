@@ -80,7 +80,7 @@ HISTORY_REG = ["convnext_tiny_reg", "vit_b16_reg", "efficientnet_b0_reg", "resne
 HISTORY_CLS = ["vit_b16_384_cls", "vit_b16_cls", "convnext_tiny_cls", "efficientnet_b0_cls", "resnet50_cls"]
 # Literatür referansları (README §2 tablosu): kcal MAE
 LITERATURE = [("Sıfır-atış VLM (Gemini 3.0 Flash)", 80.7), ("Nutrition5k RGB (JFT ön eğitimli)", 70.6)]
-LITERATURE_BAND = (37.0, 40.0, "Segmentasyon / tahmini derinlik")
+LITERATURE_BAND = (37.0, 37.9, "Segmentasyon / tahmini derinlik")
 
 
 # ---------------------------------------------------------------- saf yardımcılar (testler bunları kullanır)
@@ -345,14 +345,14 @@ def fig_model_comparison(table):
     y = np.arange(n)[::-1]
     fig, ax = plt.subplots(figsize=(7.6, 0.55 * n + 2.2))
     lo, hi, lab = LITERATURE_BAND
-    ax.axvspan(lo, hi, color=SERIES[2], alpha=0.18, lw=0, zorder=1, label=f"{lab} ({lo:.0f}–{hi:.0f})")
+    ax.axvspan(lo, hi, color=SERIES[2], alpha=0.18, lw=0, zorder=1, label=f"{lab} ({lo:.1f}–{hi:.1f})".replace(".", ","))
     for (name, v), ls in zip(LITERATURE, [":", "--"]):
-        ax.axvline(v, color=INK["muted"], lw=1, ls=ls, zorder=2, label=f"{name}: {v}")
+        ax.axvline(v, color=INK["muted"], lw=1, ls=ls, zorder=2, label=f"{name}: " + f"{v}".replace(".", ","))
     err = np.vstack([table["MAE"] - table["lo"], table["hi"] - table["MAE"]])
     ax.errorbar(table["MAE"], y, xerr=err, fmt="o", color=SERIES[0], ecolor=SERIES[0], elinewidth=1.6, capsize=3,
                 ms=6, zorder=4)
     for yi, (v, l, h) in zip(y, zip(table["MAE"], table["lo"], table["hi"])):
-        ax.text(h + 2, yi, f"{v:.1f} [{l:.1f}–{h:.1f}]", va="center", fontsize=8, color=INK["secondary"])
+        ax.text(h + 2, yi, f"{v:.1f}".replace(".", ","), va="center", fontsize=8, color=INK["secondary"])
     ax.set_yticks(y, table["model"], fontsize=9)
     ax.set(xlim=(0, float(table["hi"].max()) * 1.3), ylim=(-0.7, n - 0.3),
            xlabel="test MAE (kcal), %95 bootstrap güven aralığı", title="Kalori modelleri – literatür referansları")
@@ -530,7 +530,7 @@ def main(argv=None):
                          for m in args.compare_models])
     save(fig_model_comparison(comp), "eval_model_karsilastirma")
     caption("eval_model_karsilastirma", "Kalori modellerinin test MAE'si ve %95 bootstrap güven aralığı; noktalı çizgiler "
-            "literatür referansları (VLM 80,7; Nutrition5k RGB 70,6), yeşil bant segmentasyon/derinlik çalışmaları (37–40 kcal).")
+            "literatür referansları (VLM 80,7; Nutrition5k RGB 70,6), yeşil bant segmentasyon/derinlik çalışmaları (37,0–37,9 kcal).")
 
     # 8. eğitim eğrileri
     hist_reg = {fig_name(m): load_history(history_dir, m) for m in HISTORY_REG if (history_dir / f"{m}.csv").exists()}

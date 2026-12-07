@@ -1,0 +1,9 @@
+dish,items,calories,source
+s01,"ızgara tavuk göğsü 120 g (198) + haşlanmış beyaz pirinç 150 g (195) + buharda brokoli 80 g (28)",421,USDA FDC kcal/100g
+s02,"yeşil salata 100 g (17) + domates 60 g (11) + salatalık 50 g (8) + zeytinyağı 10 g (88)",124,USDA FDC kcal/100g
+s03,"haşlanmış yumurta 100 g (155) + tam buğday ekmeği 30 g (76) + avokado 70 g (112)",343,USDA FDC kcal/100g
+s04,"haşlanmış spagetti 200 g (316) + kıymalı bolonez sosu 120 g (132)",448,USDA FDC kcal/100g
+s05,"elma 120 g (62) + muz 100 g (89) + çilek 100 g (32) + üzüm 80 g (55)",238,USDA FDC kcal/100g
+s06,"ızgara somon 150 g (309) + fırın patates 150 g (140) + kuşkonmaz 60 g (13)",462,USDA FDC kcal/100g
+s07,"ızgara biftek 180 g (360) + patates kızartması 120 g (374)",734,USDA FDC kcal/100g
+s08,"ızgara tavuk 150 g (248) roka/ıspanak altında 80 g (18) + sos 15 g (68)",334,USDA FDC kcal/100g (yeşillik altı protein testi)
